@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site.full_name }} — {{ site.role }}</title>
+<meta name="description" content="Portfolio of {{ site.full_name }}, {{ site.role }} skilled in Python, Django, HTML, CSS, JavaScript">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#2563eb;--primary-dark:#1d4ed8;--primary-light:#eff6ff;--secondary:#0f172a;
+  --accent:#06b6d4;--text:#1e293b;--text-muted:#64748b;--border:#e2e8f0;--bg:#f8fafc;
+  --white:#ffffff;--success:#10b981;
+  --card-shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --card-shadow-hover:0 10px 25px rgba(37,99,235,0.12),0 4px 8px rgba(0,0,0,0.06);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#f1f5f9}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.08)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--secondary);text-decoration:none;letter-spacing:-0.5px}
+.nav-logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{color:var(--text-muted);text-decoration:none;padding:8px 14px;border-radius:8px;font-size:0.88rem;font-weight:500;transition:all 0.2s}
+.nav-links a:hover,.nav-links a.active{background:var(--primary-light);color:var(--primary)}
+.nav-hire{background:var(--primary)!important;color:var(--white)!important;font-weight:700!important}
+.nav-hire:hover{background:var(--primary-dark)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,0.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:0.3s}
+section{padding:90px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:'';width:24px;height:2px;background:var(--primary);border-radius:2px}
+.section-title{font-size:2rem;font-weight:800;color:var(--secondary);margin-bottom:8px;letter-spacing:-0.5px}
+.section-subtitle{color:var(--text-muted);font-size:1rem;max-width:540px}
+#hero{min-height:100vh;display:flex;align-items:center;background:var(--white);padding-top:64px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background:linear-gradient(135deg,#eff6ff 0%,#f0f9ff 100%);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);z-index:0}
+.hero-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--primary-light);border:1px solid rgba(37,99,235,0.2);border-radius:30px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--primary);margin-bottom:20px}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.8)}}
+.hero h1{font-size:3rem;font-weight:900;color:var(--secondary);line-height:1.15;letter-spacing:-1.5px;margin-bottom:8px}
+.hero h1 .name-highlight{color:var(--primary)}
+.hero-role{font-size:1.2rem;color:var(--text-muted);margin-bottom:16px;font-weight:500}
+.hero-role span{color:var(--accent);font-weight:700}
+.hero-desc{color:var(--text-muted);font-size:1rem;line-height:1.75;margin-bottom:32px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{padding:13px 28px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+.btn-outline{padding:13px 28px;background:transparent;color:var(--primary);border:2px solid var(--primary);border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{background:var(--primary-light);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:32px;margin-top:36px;padding-top:28px;border-top:1px solid var(--border)}
+.stat{text-align:center}
+.stat-num{font-size:1.8rem;font-weight:900;color:var(--primary);display:block;line-height:1}
+.stat-label{font-size:0.75rem;color:var(--text-muted);font-weight:500;margin-top:4px}
+.hero-right{display:flex;justify-content:center;align-items:center}
+.hero-avatar-wrap{position:relative;width:320px;height:320px}
+.hero-avatar{width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:7rem;margin:20px auto;border:6px solid var(--white);box-shadow:0 20px 60px rgba(37,99,235,0.2);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-badge-card{position:absolute;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:10px 14px;box-shadow:var(--card-shadow);font-size:0.78rem;font-weight:600;color:var(--secondary);display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite}
+.badge-card-1{top:20px;right:-10px;animation-delay:-1s}.badge-card-2{bottom:30px;left:-20px;animation-delay:-2s}.badge-card-3{top:50%;right:-30px;animation-delay:-0.5s}
+.badge-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:48px}
+.about-info-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;margin-top:20px}
+.info-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border:none}
+.info-icon{font-size:1rem;width:32px;height:32px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-label{font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.info-value{font-size:0.9rem;color:var(--text);font-weight:500;margin-top:2px}
+.about-right h3{font-size:1.5rem;font-weight:800;color:var(--secondary);margin-bottom:16px}
+.about-right p{color:var(--text-muted);line-height:1.8;margin-bottom:16px;font-size:0.95rem}
+.highlight-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{padding:6px 14px;background:var(--primary-light);color:var(--primary);border-radius:20px;font-size:0.8rem;font-weight:600;border:1px solid rgba(37,99,235,0.15)}
+#skills{background:var(--bg)}
+.skills-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 24px}
+.skill-tab{padding:8px 18px;border:1.5px solid var(--border);border-radius:30px;font-size:0.83rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;background:var(--white)}
+.skill-tab.active,.skill-tab:hover{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.skill-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:all 0.2s}
+.skill-card:hover{border-color:var(--primary);box-shadow:var(--card-shadow-hover);transform:translateY(-2px)}
+.skill-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.skill-name{font-size:0.9rem;font-weight:700;color:var(--secondary);display:flex;align-items:center;gap:8px}
+.skill-pct{font-size:0.82rem;font-weight:700;color:var(--primary)}
+.skill-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:3px;width:0;transition:width 1.2s ease}
+#projects{background:var(--white)}
+.project-filters{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 24px}
+.filter-btn{padding:8px 18px;border:1.5px solid var(--border);border-radius:30px;font-size:0.83rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;background:var(--white)}
+.filter-btn.active,.filter-btn:hover{border-color:var(--primary);background:var(--primary);color:var(--white)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.project-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s;display:flex;flex-direction:column}
+.project-card:hover{transform:translateY(-5px);box-shadow:var(--card-shadow-hover);border-color:var(--primary)}
+.project-header{background:linear-gradient(135deg,var(--primary-light),#f0f9ff);padding:28px;text-align:center;font-size:3.5rem;position:relative}
+.project-featured-badge{position:absolute;top:12px;right:12px;background:var(--primary);color:#fff;font-size:0.65rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px}
+.project-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.project-title{font-size:1rem;font-weight:800;color:var(--secondary);margin-bottom:8px}
+.project-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.65;flex:1;margin-bottom:14px}
+.project-tech{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tech-badge{padding:4px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:0.72rem;font-weight:600;color:var(--text-muted)}
+.project-links{display:flex;gap:10px}
+.proj-link{flex:1;padding:9px;border-radius:9px;text-align:center;font-size:0.8rem;font-weight:700;text-decoration:none;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.proj-link-github{background:var(--secondary);color:#fff}.proj-link-github:hover{background:#334155;transform:translateY(-1px)}
+.proj-link-live{background:var(--primary-light);color:var(--primary);border:1.5px solid rgba(37,99,235,0.2)}.proj-link-live:hover{background:var(--primary);color:#fff;transform:translateY(-1px)}
+#experience{background:var(--bg)}
+.exp-tabs{display:flex;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:4px;width:fit-content;margin:32px 0 28px}
+.exp-tab{padding:9px 20px;border-radius:9px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;color:var(--text-muted);border:none;background:transparent}
+.exp-tab.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,0.25)}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--border);border-radius:2px}
+.timeline-item{position:relative;margin-bottom:28px;padding:20px 22px;background:var(--white);border:1px solid var(--border);border-radius:14px;transition:all 0.2s}
+.timeline-item:hover{border-color:var(--primary);box-shadow:var(--card-shadow-hover)}
+.timeline-item::before{content:'';position:absolute;left:-23px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid var(--white);box-shadow:0 0 0 2px var(--primary)}
+.timeline-icon{font-size:1.1rem;width:36px;height:36px;background:var(--primary-light);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.timeline-title{font-size:0.98rem;font-weight:800;color:var(--secondary);margin-bottom:4px}
+.timeline-org{font-size:0.85rem;color:var(--primary);font-weight:600;margin-bottom:4px}
+.timeline-duration{font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.timeline-duration::before{content:'📅';font-size:0.75rem}
+.timeline-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.65}
+#contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:48px;align-items:start}
+.contact-info h3{font-size:1.3rem;font-weight:800;color:var(--secondary);margin-bottom:14px}
+.contact-info p{color:var(--text-muted);line-height:1.75;margin-bottom:28px;font-size:0.95rem}
+.contact-cards{display:flex;flex-direction:column;gap:12px}
+.contact-card{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--bg);border:1px solid var(--border);border-radius:12px;transition:all 0.2s;text-decoration:none}
+.contact-card:hover{border-color:var(--primary);background:var(--primary-light);transform:translateX(4px)}
+.contact-card-icon{width:40px;height:40px;background:var(--primary-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-card-label{font-size:0.72rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.contact-card-value{font-size:0.88rem;color:var(--secondary);font-weight:600;margin-top:2px}
+.contact-form{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:0.9rem;color:var(--text);background:var(--white);outline:none;transition:all 0.2s;font-family:inherit}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,0.08)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#cbd5e1}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-msg{padding:12px 16px;border-radius:10px;font-size:0.88rem;font-weight:600;margin-bottom:14px;display:none}
+.form-msg.success{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.form-msg.error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.submit-btn{width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.submit-btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+.submit-btn.loading{opacity:0.7;pointer-events:none}
+footer{background:var(--secondary);color:rgba(255,255,255,0.65);padding:40px 24px;text-align:center}
+footer .footer-inner{max-width:1100px;margin:0 auto}
+footer .footer-name{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:6px}
+footer .footer-name span{color:var(--accent)}
+footer p{font-size:0.82rem;margin-bottom:16px}
+.social-links{display:flex;justify-content:center;gap:12px;margin-bottom:20px}
+.social-link{width:38px;height:38px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:9px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);text-decoration:none;font-size:1rem;transition:all 0.2s}
+.social-link:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px)}
+footer .copy{font-size:0.75rem;opacity:0.45}
+.scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:var(--primary);color:#fff;border:none;border-radius:12px;cursor:pointer;font-size:1.1rem;transition:all 0.3s;box-shadow:0 4px 16px rgba(37,99,235,0.3);opacity:0;pointer-events:none;z-index:500;display:flex;align-items:center;justify-content:center}
+.scroll-top.visible{opacity:1;pointer-events:all}
+.scroll-top:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(37,99,235,0.4)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:32px;text-align:center}.hero h1{font-size:2rem}
+  .hero-right{display:none}.hero-btns{justify-content:center}.hero-stats{justify-content:center}
+  .about-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}.section-title{font-size:1.5rem}
+  .nav-links{display:none}.hamburger{display:flex}section{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">BL<span>.</span>Santhosh</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Education</a>
+      <a href="#contact" class="nav-hire">Hire Me</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        {% if site.is_available %}🟢 Available for Opportunities{% else %}🔴 Not Available{% endif %}
+      </div>
+      <h1>Hi, I'm<br><span class="name-highlight">{{ site.full_name }}</span></h1>
+      <p class="hero-role">{{ site.role }} · <span>Python & Django</span></p>
+      <p class="hero-desc">{{ site.about_text_1 }}</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work →</a>
+        <a href="#contact" class="btn-outline">Let's Talk 💬</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="projectCount">0</span><div class="stat-label">Projects Built</div></div>
+        <div class="stat"><span class="stat-num" id="skillCount">0</span><div class="stat-label">Technologies</div></div>
+        <div class="stat"><span class="stat-num">{{ site.graduating_year }}</span><div class="stat-label">Graduating</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar">👨‍💻</div>
+        <div class="hero-badge-card badge-card-1"><span>🐍</span> Python Developer</div>
+        <div class="hero-badge-card badge-card-2"><span class="badge-dot" style="background:#10b981"></span> Django Expert</div>
+        <div class="hero-badge-card badge-card-3"><span>🌐</span> Full Stack</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container reveal">
+    <div class="section-label">About Me</div>
+    <div class="section-title">Who I Am</div>
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-info-card">
+          <div class="info-row">
+            <div class="info-icon">👤</div>
+            <div><div class="info-label">Full Name</div><div class="info-value">{{ site.full_name }}</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🎓</div>
+            <div><div class="info-label">Education</div><div class="info-value">{{ site.education }}</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🏫</div>
+            <div><div class="info-label">College</div><div class="info-value">{{ site.college }}</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🌐</div>
+            <div><div class="info-label">University</div><div class="info-value">{{ site.university }}</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div><div class="info-label">Location</div><div class="info-value">{{ site.location }}</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">💼</div>
+            <div><div class="info-label">Role</div><div class="info-value">{{ site.role }}</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🟢</div>
+            <div>
+              <div class="info-label">Status</div>
+              <div class="info-value" style="color:#10b981;font-weight:700;">
+                {% if site.is_available %}Open to Opportunities{% else %}Not Available{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <h3>Building the Web, One Line at a Time</h3>
+        <p>{{ site.about_text_1 }}</p>
+        {% if site.about_text_2 %}<p>{{ site.about_text_2 }}</p>{% endif %}
+        {% if site.about_text_3 %}<p>{{ site.about_text_3 }}</p>{% endif %}
+        <div class="highlight-tags">
+          <span class="tag">🐍 Python</span><span class="tag">⚡ Django</span>
+          <span class="tag">🌐 HTML/CSS</span><span class="tag">💛 JavaScript</span>
+          <span class="tag">🗄️ SQL</span><span class="tag">🔧 Problem Solver</span>
+          <span class="tag">📱 Responsive Design</span><span class="tag">🚀 Fast Learner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <div class="section-label">Technical Skills</div>
+    <div class="section-title">What I Know</div>
+    <p class="section-subtitle">Technologies and tools I work with to build complete, production-ready applications.</p>
+    <div class="skills-tabs">
+      <div class="skill-tab active" onclick="filterSkills('all', this)">All Skills</div>
+      <div class="skill-tab" onclick="filterSkills('language', this)">Languages</div>
+      <div class="skill-tab" onclick="filterSkills('framework', this)">Frameworks</div>
+      <div class="skill-tab" onclick="filterSkills('database', this)">Database</div>
+      <div class="skill-tab" onclick="filterSkills('tool', this)">Tools</div>
+    </div>
+    <div class="skills-grid" id="skillsGrid">
+      {% if skills %}
+        {% for skill in skills %}
+        <div class="skill-card" data-category="{{ skill.category }}">
+          <div class="skill-card-top">
+            <div class="skill-name">{{ skill.icon }} {{ skill.name }}</div>
+            <div class="skill-pct">{{ skill.proficiency }}%</div>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="{{ skill.proficiency }}"></div></div>
+        </div>
+        {% endfor %}
+      {% else %}
+        {% for skill in default_skills %}
+        <div class="skill-card">
+          <div class="skill-card-top">
+            <div class="skill-name">{{ skill }}</div>
+            <div class="skill-pct">85%</div>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container reveal">
+    <div class="section-label">My Work</div>
+    <div class="section-title">What I've Built</div>
+    <p class="section-subtitle">Real-world projects built with Python, Django and modern web technologies.</p>
+    <div class="project-filters">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+      <button class="filter-btn" onclick="filterProjects('web', this)">Web Apps</button>
+      <button class="filter-btn" onclick="filterProjects('ai', this)">AI Projects</button>
+      <button class="filter-btn" onclick="filterProjects('management', this)">Management Systems</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      {% if projects %}
+        {% for project in projects %}
+        <div class="project-card" data-category="{{ project.category }}">
+          <div class="project-header">
+            {{ project.image_emoji }}
+            {% if project.is_featured %}<span class="project-featured-badge">⭐ Featured</span>{% endif %}
+          </div>
+          <div class="project-body">
+            <div class="project-title">{{ project.title }}</div>
+            <div class="project-desc">{{ project.description }}</div>
+            <div class="project-tech">
+              {% for tech in project.tech_list %}<span class="tech-badge">{{ tech }}</span>{% endfor %}
+            </div>
+            <div class="project-links">
+              {% if project.github_url %}<a href="{{ project.github_url }}" class="proj-link proj-link-github" target="_blank">⚡ GitHub</a>{% endif %}
+              {% if project.live_url %}<a href="{{ project.live_url }}" class="proj-link proj-link-live" target="_blank">🌐 Live Demo</a>{% endif %}
+              {% if not project.github_url and not project.live_url %}<span class="proj-link proj-link-github" style="opacity:0.5;cursor:default;">🔒 Private</span>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="project-card">
+          <div class="project-header">🏥<span class="project-featured-badge">⭐ Featured</span></div>
+          <div class="project-body">
+            <div class="project-title">MedCare HMS — AI Hospital Management</div>
+            <div class="project-desc">Full-featured hospital management system with AI symptom checker, appointment booking, digital prescriptions, bed management, and auto billing.</div>
+            <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">Django</span><span class="tech-badge">SQLite</span><span class="tech-badge">HTML/CSS</span><span class="tech-badge">AI</span></div>
+            <div class="project-links"><span class="proj-link proj-link-github" style="opacity:0.5;cursor:default;">🔒 Private</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-header">🤖</div>
+          <div class="project-body">
+            <div class="project-title">NexusAI — ChatGPT-level Assistant</div>
+            <div class="project-desc">AI-powered voice assistant for students and professionals with voice input/output, code assistance, interview prep, and resume help.</div>
+            <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">Django</span><span class="tech-badge">NLP</span><span class="tech-badge">Web Speech API</span></div>
+            <div class="project-links"><span class="proj-link proj-link-github" style="opacity:0.5;cursor:default;">🔒 Private</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-header">🎓</div>
+          <div class="project-body">
+            <div class="project-title">EduBridge — Adaptive Learning System</div>
+            <div class="project-desc">Adaptive quiz platform for school students that adjusts difficulty based on performance. Includes badges, leaderboard, and progress tracking.</div>
+            <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">Django</span><span class="tech-badge">SQLite</span><span class="tech-badge">JavaScript</span></div>
+            <div class="project-links"><span class="proj-link proj-link-github" style="opacity:0.5;cursor:default;">🔒 Private</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-header">📊</div>
+          <div class="project-body">
+            <div class="project-title">StudyBot AI — Voice Study Assistant</div>
+            <div class="project-desc">AI voice study assistant with mic input, text-to-speech output, smart subject-wise replies, notes saving, and quick quizzes.</div>
+            <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">Django</span><span class="tech-badge">Web Speech API</span><span class="tech-badge">AI</span></div>
+            <div class="project-links"><span class="proj-link proj-link-github" style="opacity:0.5;cursor:default;">🔒 Private</span></div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="experience">
+  <div class="container reveal">
+    <div class="section-label">Background</div>
+    <div class="section-title">Education & Journey</div>
+    <p class="section-subtitle">My academic background and learning path that shaped my skills.</p>
+    <div class="exp-tabs">
+      <button class="exp-tab active" onclick="switchTab('education')">🎓 Education</button>
+      <button class="exp-tab" onclick="switchTab('certifications')">📜 Certifications</button>
+    </div>
+    <div id="educationTab" class="timeline">
+      {% if education %}
+        {% for exp in education %}
+        <div class="timeline-item">
+          <div class="timeline-icon">{{ exp.icon }}</div>
+          <div class="timeline-title">{{ exp.title }}</div>
+          <div class="timeline-org">{{ exp.organization }}</div>
+          <div class="timeline-duration">{{ exp.duration }}</div>
+          {% if exp.description %}<div class="timeline-desc">{{ exp.description }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+      <div class="timeline-item">
+        <div class="timeline-icon">🎓</div>
+        <div class="timeline-title">{{ site.education }}</div>
+        <div class="timeline-org">{{ site.college }} · {{ site.university }}</div>
+        <div class="timeline-duration">2021 — {{ site.graduating_year }}</div>
+        <div class="timeline-desc">Studying Computer Science with a focus on Full Stack Web Development, Python programming, Database Management, and Software Engineering principles.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon">🏫</div>
+        <div class="timeline-title">Higher Secondary Education (12th)</div>
+        <div class="timeline-org">Tamil Nadu State Board</div>
+        <div class="timeline-duration">2019 — 2021</div>
+        <div class="timeline-desc">Completed 12th with Computer Science as a major subject, which sparked my passion for programming and problem-solving.</div>
+      </div>
+      {% endif %}
+    </div>
+    <div id="certificationsTab" class="timeline" style="display:none">
+      {% if certs %}
+        {% for cert in certs %}
+        <div class="timeline-item">
+          <div class="timeline-icon">{{ cert.icon }}</div>
+          <div class="timeline-title">{{ cert.title }}</div>
+          <div class="timeline-org">{{ cert.organization }}</div>
+          <div class="timeline-duration">{{ cert.duration }}</div>
+          {% if cert.description %}<div class="timeline-desc">{{ cert.description }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+      <div class="timeline-item">
+        <div class="timeline-icon">🐍</div>
+        <div class="timeline-title">Python for Everybody</div>
+        <div class="timeline-org">Coursera / University of Michigan</div>
+        <div class="timeline-duration">2023</div>
+        <div class="timeline-desc">Completed specialization covering Python basics, data structures, web scraping, databases, and data visualization.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon">⚡</div>
+        <div class="timeline-title">Django Web Framework</div>
+        <div class="timeline-org">Self-Learning + Projects</div>
+        <div class="timeline-duration">2022 — Present</div>
+        <div class="timeline-desc">Built 5+ real-world Django applications including hospital management system, AI assistants, and e-commerce platforms.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon">🌐</div>
+        <div class="timeline-title">HTML, CSS & JavaScript</div>
+        <div class="timeline-org">freeCodeCamp</div>
+        <div class="timeline-duration">2022</div>
+        <div class="timeline-desc">Completed Responsive Web Design and JavaScript Algorithms certification.</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container reveal">
+    <div class="section-label">Get In Touch</div>
+    <div class="section-title">Let's Work Together</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>I'd love to hear from you!</h3>
+        <p>Whether you have a project idea, job opportunity, internship offer, or just want to say hello — my inbox is always open!</p>
+        <div class="contact-cards">
+          <a href="mailto:{{ site.email }}" class="contact-card">
+            <div class="contact-card-icon">📧</div>
+            <div><div class="contact-card-label">Email</div><div class="contact-card-value">{{ site.email }}</div></div>
+          </a>
+          <a href="{{ site.linkedin }}" target="_blank" class="contact-card">
+            <div class="contact-card-icon">💼</div>
+            <div><div class="contact-card-label">LinkedIn</div><div class="contact-card-value">{{ site.linkedin }}</div></div>
+          </a>
+          <a href="{{ site.github }}" target="_blank" class="contact-card">
+            <div class="contact-card-icon">⚡</div>
+            <div><div class="contact-card-label">GitHub</div><div class="contact-card-value">{{ site.github }}</div></div>
+          </a>
+          <div class="contact-card">
+            <div class="contact-card-icon">📍</div>
+            <div><div class="contact-card-label">Location</div><div class="contact-card-value">{{ site.location }}</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-msg" id="formMsg"></div>
+          <form id="contactForm">
+            {% csrf_token %}
+            <div class="form-row">
+              <div class="form-group"><label>Your Name</label><input type="text" name="name" placeholder="John Doe" required></div>
+              <div class="form-group"><label>Your Email</label><input type="email" name="email" placeholder="john@example.com" required></div>
+            </div>
+            <div class="form-group"><label>Subject</label><input type="text" name="subject" placeholder="Job Opportunity / Project Collaboration" required></div>
+            <div class="form-group"><label>Message</label><textarea name="message" rows="5" placeholder="Hello {{ site.full_name }}! I'd like to discuss..." required></textarea></div>
+            <button type="submit" class="submit-btn" id="submitBtn"><span id="btnText">Send Message 🚀</span></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">{{ site.full_name }}</div>
+    <p>{{ site.role }} · Python & Django · {{ site.location }}</p>
+    <div class="social-links">
+      <a href="mailto:{{ site.email }}" class="social-link" title="Email">📧</a>
+      <a href="{{ site.github }}" class="social-link" target="_blank" title="GitHub">⚡</a>
+      <a href="{{ site.linkedin }}" class="social-link" target="_blank" title="LinkedIn">💼</a>
+    </div>
+    <div class="copy">© {{ site.graduating_year }} {{ site.full_name }}. Built with 🐍 Python & ⚡ Django.</div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+  document.querySelectorAll('section[id]').forEach(sec => {
+    const top = sec.offsetTop - 80, bot = top + sec.offsetHeight;
+    const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+    if(link) link.classList.toggle('active', window.scrollY >= top && window.scrollY < bot);
+  });
+});
+function toggleMobile() {
+  const links = document.getElementById('navLinks');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column'; links.style.position = 'absolute';
+  links.style.top = '64px'; links.style.left = '0'; links.style.right = '0';
+  links.style.background = '#fff'; links.style.padding = '16px';
+  links.style.borderBottom = '1px solid #e2e8f0'; links.style.boxShadow = '0 4px 16px rgba(0,0,0,0.08)';
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.querySelectorAll('.skill-fill').forEach(f => f.style.width = f.dataset.width + '%'); });
+}, { threshold: 0.2 });
+document.querySelectorAll('.skills-grid').forEach(el => barObserver.observe(el));
+function animateCount(el, target) {
+  let count = 0; const inc = Math.ceil(target / 40);
+  const timer = setInterval(() => { count = Math.min(count + inc, target); el.textContent = count + (target > 100 ? '' : '+'); if(count >= target) clearInterval(timer); }, 40);
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    animateCount(document.getElementById('projectCount'), {{ total_projects|default:4 }});
+    animateCount(document.getElementById('skillCount'), {{ total_skills|default:12 }});
+  }, 600);
+});
+function filterSkills(cat, el) {
+  document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('active')); el.classList.add('active');
+  document.querySelectorAll('.skill-card').forEach(card => { card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'block' : 'none'; });
+}
+function filterProjects(cat, el) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); el.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => { const show = cat === 'all' || card.dataset.category === cat; card.style.display = show ? 'flex' : 'none'; });
+}
+function switchTab(tab) {
+  document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active')); event.target.classList.add('active');
+  document.getElementById('educationTab').style.display = tab === 'education' ? 'block' : 'none';
+  document.getElementById('certificationsTab').style.display = tab === 'certifications' ? 'block' : 'none';
+}
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn'); const msg = document.getElementById('formMsg');
+  btn.classList.add('loading'); document.getElementById('btnText').textContent = 'Sending...';
+  const formData = new FormData(e.target);
+  try {
+    const resp = await fetch("{% url 'contact' %}", { method: 'POST', body: formData });
+    const data = await resp.json(); msg.style.display = 'block';
+    if(data.success) { msg.className = 'form-msg success'; msg.textContent = data.message; e.target.reset(); }
+    else { msg.className = 'form-msg error'; msg.textContent = data.error || 'Something went wrong.'; }
+  } catch(err) { msg.style.display = 'block'; msg.className = 'form-msg error'; msg.textContent = 'Connection error.'; }
+  btn.classList.remove('loading'); document.getElementById('btnText').textContent = 'Send Message 🚀';
+  setTimeout(() => msg.style.display = 'none', 5000);
+});
+</script>
+</body>
+</html>
